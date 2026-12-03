@@ -8,12 +8,13 @@ Explore Formula 1 constructor performance from 1958 to the latest race weekend. 
 
 ## Features
 
-- **Overview:** season and constructor filters, official standings, championship points, Grand Prix wins, podiums, and interactive points progression.
+- **Overview:** season and constructor filters, official standings, championship points, Grand Prix wins, podiums, and interactive points progression. **Replay** plays the season one round at a time: the lines extend race by race and the top five re-sorts after every round.
 - **Constructor profiles:** searchable teams, individual profile URLs, historical totals, season-by-season records, and best/worst complete seasons.
 - **Comparison:** compare two to four constructors using points, wins, podiums, average finishes, and historical points shares. Export results as CSV and charts as PNG.
 - **Insights:** constructor rankings, championship title counts, points shares, and observations calculated from each season.
 - **Two points systems:** switch between the official points and every race re-scored with today's (2025) system, to compare eras like with like. Re-scored tables show each team's official position and how far it moved.
 - **Design:** the same design system as [baizakisaev.com](https://baizakisaev.com/) (Inter and JetBrains Mono, one green accent, pill buttons, segmented switches and soft cards), with light and dark themes that follow the system setting or a header switch; the choice is shared with the rest of the site.
+- **Motion:** in the style of the [tour video](https://baizakisaev.com/): lines draw from left to right, bars grow one after another with their values on them, headline numbers count, views rise in under a sliding switcher, standings rows slide to their new places, and a team card grows into its profile. All of it is off with the system's reduced-motion setting.
 - **Responsive interface:** desktop, tablet and mobile layouts, keyboard-accessible controls, labelled charts, and readable data tables. Checked with axe-core (WCAG 2 AA, both themes).
 - **Backend:** validated REST filters, structured errors, PostgreSQL storage, and repeatable transactional Python imports.
 - **Monthly explorer:** the original monthly dashboard remains available at `docs/monthly.html`.
