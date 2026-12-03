@@ -10,10 +10,10 @@ site/assets/img/f1-dashboard-phone(-dark).png  phones (up to 640px): the champio
 (and a lossless .webp copy of each still, which the pages offer first)
 
 Pitwall follows the site's light and dark themes, so each theme gets its own video and stills,
-and the pages show the one that matches. The dashboard draws its charts without animation, so the
-loop is a slideshow that cuts from season to season, just as picking a season does. It starts on
-2024, the season the case study discusses, so the still is its first frame and the loop comes back
-round to it.
+and the pages show the one that matches. The pages are opened with reduced motion, so the charts
+don't draw in and the standings rows don't slide: the loop is a slideshow that cuts from season to
+season. It starts on 2024, the season the case study discusses, so the still is its first frame
+and the loop comes back round to it.
 
 The Pitwall case study (site/pitwall-case-study.html) uses these (the home page card plays the
 tour from build_tour.py, and keeps the phone stills from here); publish.json lists them. After running it, copy the printed sizes into the width/height
@@ -90,7 +90,8 @@ def encode(frames, out):
 def record(browser, scheme, suffix):
     """The loop and both stills in one theme (scheme "light" or "dark")."""
     # Wide: from the view switcher to the bottom of the championship chart's card (legend included).
-    page = browser.new_page(viewport={"width": 1280, "height": 1400}, device_scale_factor=2, color_scheme=scheme)
+    page = browser.new_page(viewport={"width": 1280, "height": 1400}, device_scale_factor=2, color_scheme=scheme,
+                             reduced_motion="reduce")
     page.goto(URL + "#dashboard", wait_until="networkidle")
     page.wait_for_selector("#progress")
     page.wait_for_timeout(800)
@@ -120,7 +121,8 @@ def record(browser, scheme, suffix):
     palette_png(stills[0], SITE / "assets" / "img" / f"f1-dashboard{suffix}.png")
 
     # Phone: the whole "Championship progression" card, legend included, in the 2024 season.
-    page = browser.new_page(viewport={"width": 600, "height": 1200}, device_scale_factor=2, color_scheme=scheme)
+    page = browser.new_page(viewport={"width": 600, "height": 1200}, device_scale_factor=2, color_scheme=scheme,
+                             reduced_motion="reduce")
     page.goto(URL + "#dashboard", wait_until="networkidle")
     page.wait_for_selector("#progress")
     page.select_option("#season", SEASONS[0])
